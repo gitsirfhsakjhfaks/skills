@@ -1,0 +1,7 @@
+interface:
+  display_name: "sun-task-bootstrap"
+  short_description: "手动启动陌生任务，明确目标与认知锚点，规划信息获取路径和首轮调研完成标准"
+  default_prompt: "请使用 $sun-task-bootstrap，帮我为接下来的任务明确目标、建立临时框架、识别信息缺口、设计获取路径，并设立第一轮调研的完成标准。"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,18 +1,25 @@
 # Sun Skills
 
-三个帮助理解问题、检验理解和复用工作经验的 Codex Skill：使用 `sun-focused-analysis` 看清关键关系，使用 `sun-inquiry` 检验自己是否理解，再用 `sun-work-experience` 沉淀和找回可复用的工作方法。三个 Skill 可以独立使用。
+四个帮助启动任务、理解问题、检验理解和复用工作经验的 Codex Skill：使用 `sun-task-bootstrap` 建立初始方向，使用 `sun-focused-analysis` 看清关键关系，使用 `sun-inquiry` 检验自己是否理解，再用 `sun-work-experience` 沉淀和找回可复用的工作方法。四个 Skill 可以独立使用。
 
 ## 包含什么
 
 | Skill | 解决的问题 | 使用方式 |
 | --- | --- | --- |
+| [sun-task-bootstrap](skills/sun-task-bootstrap/SKILL.md) | 面对陌生或半陌生任务，缺少目标和框架，不知道先查什么、查到哪里可以停。 | 仅手动调用 `$sun-task-bootstrap`，或明确要求使用“任务启动”技能。 |
 | [sun-focused-analysis](skills/sun-focused-analysis/SKILL.md) | 复杂回答信息太散，看不清核心关系、依据和必要前提。 | 显式调用 `$sun-focused-analysis`。 |
 | [sun-inquiry](skills/sun-inquiry/SKILL.md) | 看过回答，但不确定自己是否抓住主干、能否应对实际追问。 | 调用 `$sun-inquiry`，或明确要求检验理解。 |
 | [sun-work-experience](skills/sun-work-experience/SKILL.md) | 工作经验散落在对话中，下次难以复用，也缺少可供周报使用的事实记录。 | 调用 `$sun-work-experience`，或要求沉淀工作、记录过程、找回已有经验。 |
 
 ## 统一命名
 
-三个 Skill 均使用上表中的英文名称和 `sun-` 前缀。安装目录、`SKILL.md` 中的 `name`、界面展示名称和调用标识保持一致，不翻译或另起中文名；调用时在名称前加 `$`。
+四个 Skill 均使用上表中的英文名称和 `sun-` 前缀。安装目录、`SKILL.md` 中的 `name`、界面展示名称和调用标识保持一致，不翻译或另起中文名；调用时在名称前加 `$`。
+
+### sun-task-bootstrap
+
+面对陌生或半陌生的调研、分析、判断任务，先明确目标、建立临时认知锚点、识别信息缺口、设计获取路径，并设立第一轮调研的完成标准。区分已知事实、初步假设和未知信息，最后给出一个可以立即执行的首个行动。
+
+该 Skill 仅手动触发，配置为 `allow_implicit_invocation: false`。第一阶段以建立行动方向为目标，不急于得出最终结论；框架允许不完整，也允许被后续证据推翻。
 
 ### sun-focused-analysis
 
@@ -39,14 +46,21 @@
 在 Codex 中使用内置安装 Skill：
 
 ```text
-使用 $skill-installer，从 https://github.com/gitsirfhsakjhfaks/skills 安装 skills/sun-focused-analysis、skills/sun-inquiry 和 skills/sun-work-experience 这三个 Skill。保留各自的英文目录名和展示名称。
+使用 $skill-installer，从 https://github.com/gitsirfhsakjhfaks/skills 安装 skills/sun-task-bootstrap、skills/sun-focused-analysis、skills/sun-inquiry 和 skills/sun-work-experience 这四个 Skill。保留各自的英文目录名和展示名称。
 ```
 
-也可以下载本仓库，将 `skills/` 中的三个完整目录复制到用户级的 `~/.agents/skills/`，或目标项目的 `.agents/skills/`。保留各目录中的 `agents/` 和 `references/`。这些是官方文档列出的本地 Skill 发现位置；安装后未出现时可重启 Codex。[官方安装与发现说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+也可以下载本仓库，将 `skills/` 中的四个完整目录复制到用户级的 `~/.agents/skills/`，或目标项目的 `.agents/skills/`。保留各目录中的 `agents/` 和 `references/`。这些是官方文档列出的本地 Skill 发现位置；安装后未出现时可重启 Codex。[官方安装与发现说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 已安装旧名称的用户，应以对应的新目录替换旧目录，避免同时保留两份。`sun-work-experience` 的已有记录库路径和 `WORK_EXPERIENCE_HOME` 设置继续沿用。
 
 ## 使用示例
+
+面对陌生任务，先建立初始方向：
+
+```text
+使用 $sun-task-bootstrap，帮我启动这个任务：
+（说明任务背景、希望形成的判断或准备采取的行动）
+```
 
 先分析一个问题：
 
@@ -83,6 +97,9 @@
 
 ```text
 skills/
+├── sun-task-bootstrap/
+│   ├── SKILL.md
+│   └── agents/openai.yaml
 ├── sun-focused-analysis/
 │   ├── SKILL.md
 │   └── agents/openai.yaml
@@ -96,7 +113,7 @@ skills/
     └── references/record-formats.md
 ```
 
-三个 Skill 均以指令为主，不需要额外安装脚本依赖。`sun-inquiry` 中的 HTML 辅助环节需要运行环境能够创建文件；具备浏览器能力时，应进一步验证保存后的交互页面。`sun-work-experience` 的保存和找回流程需要访问指定记录库。
+四个 Skill 均以指令为主，不需要额外安装脚本依赖。`sun-inquiry` 中的 HTML 辅助环节需要运行环境能够创建文件；具备浏览器能力时，应进一步验证保存后的交互页面。`sun-work-experience` 的保存和找回流程需要访问指定记录库。
 
 ## 许可证
 
