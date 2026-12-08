@@ -1,0 +1,7 @@
+interface:
+  display_name: "sun-concept-primer"
+  short_description: "手动调用，通过定义、价值、场景、取舍与实践五步，快速建立概念认知"
+  default_prompt: "请使用 $sun-concept-primer，帮我快速理解这个概念：……。按定义、Why、When/Where、Tradeoff、How 的顺序讲解，先用类比和通用工作流建立主干，最后给出实践方法。"
+
+policy:
+  allow_implicit_invocation: false
